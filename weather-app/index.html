@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+        
+        <h1>🌤️ Weather App</h1>
+        
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="city-input" placeholder="Enter city name (e.g., London)">
+            <button id="search-btn">Search</button>
+        </div>
+        
+        <!-- Recent Searches -->
+        <div class="recent-searches" id="recent-searches"></div>
+
+        <!-- Location Button -->
+        <button id="location-btn" class="location-btn">📍 Use My Location</button>
+
+        <!-- Error Message -->
+        <p class="error-message" id="error-message"></p>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Weather Tips -->
+        <div class="weather-tips" id="weather-tips" style="display: none;">
+            <p id="tips-text"></p>
+        </div>
+
+        <!-- Current Weather Display -->
+        <div class="weather-card" id="weather-card" style="display: none;">
+            <div class="weather-icon" id="weather-icon">☀️</div>
+            <h2 id="city-name"></h2>
+            
+            <div class="unit-toggle">
+                <button id="celsius-btn" class="unit-btn active">°C</button>
+                <button id="fahrenheit-btn" class="unit-btn">°F</button>
+            </div>
+
+            <p id="temperature"></p>
+            <p id="description"></p>
+            
+            <div class="details">
+                <p>💧 Humidity: <span id="humidity"></span></p>
+                <p>💨 Wind: <span id="wind"></span></p>
+            </div>
+
+            <!-- New Features Grid -->
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-icon">🌅</span>
+                    <div>
+                        <p class="feature-label">Sunrise</p>
+                        <p class="feature-value" id="sunrise">--:--</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🌇</span>
+                    <div>
+                        <p class="feature-label">Sunset</p>
+                        <p class="feature-value" id="sunset">--:--</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🌙</span>
+                    <div>
+                        <p class="feature-label">Moon Phase</p>
+                        <p class="feature-value" id="moon-phase">--</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🌧️</span>
+                    <div>
+                        <p class="feature-label">Rain Chance</p>
+                        <p class="feature-value" id="precipitation">--%</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🌬️</span>
+                    <div>
+                        <p class="feature-label">Air Quality</p>
+                        <p class="feature-value" id="air-quality">--</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">👁️</span>
+                    <div>
+                        <p class="feature-label">Visibility</p>
+                        <p class="feature-value" id="visibility">-- km</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hourly Forecast -->
+        <div class="hourly-container" id="hourly-container" style="display: none;">
+            <h3>Next 24 Hours</h3>
+            <div class="hourly-scroll" id="hourly-scroll"></div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div class="forecast-container" id="forecast-container" style="display: none;">
+            <h3>5-Day Forecast</h3>
+            <div class="forecast-grid" id="forecast-grid"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
